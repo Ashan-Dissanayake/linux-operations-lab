@@ -294,16 +294,12 @@ chown adissanayake:adissanayake deploy.sh
 
 A basic Linux troubleshooting workflow practiced in this lab:
 
-```text
-Problem
-   ↓
-Inspect
-   ↓
-Identify
-   ↓
-Fix
-   ↓
-Verify
+```mermaid
+flowchart TD
+    A["Problem"] --> B["Inspect"]
+    B --> C["Identify"]
+    C --> D["Fix"]
+    D --> E["Verify"]
 ```
 
 Example:
@@ -327,4 +323,3 @@ Count errors:
 ```bash
 grep -R "ERROR" logs/ | wc -l
 ```
-g

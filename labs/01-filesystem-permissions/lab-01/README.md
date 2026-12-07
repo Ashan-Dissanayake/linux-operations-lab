@@ -43,18 +43,18 @@ The lab was completed in several practical sections:
 
 A sample application workspace was created under the user's home directory:
 
-```text
-linux-lab/
-└── app/
-    ├── bin/
-    ├── config/
-    │   └── application.conf
-    ├── logs/
-    │   ├── application.log
-    │   └── error.log
-    ├── backup/
-    │   └── application.log
-    └── deploy.sh
+```mermaid
+flowchart TD
+    root["linux-lab/"] --> app["app/"]
+    app --> bin["bin/"]
+    app --> config["config/"]
+    app --> logs["logs/"]
+    app --> backup["backup/"]
+    app --> deploy["deploy.sh"]
+    config --> appconf["application.conf"]
+    logs --> applog["application.log"]
+    logs --> errlog["error.log"]
+    backup --> backuplog["application.log"]
 ```
 
 This structure was used to simulate a simple Linux application deployment environment.
@@ -230,31 +230,27 @@ Deployment started
 
 This followed a basic Linux troubleshooting workflow:
 
-```text
-Problem
-   ↓
-Inspect
-   ↓
-Identify
-   ↓
-Fix
-   ↓
-Verify
+```mermaid
+flowchart TD
+    A["Problem"] --> B["Inspect"]
+    B --> C["Identify"]
+    C --> D["Fix"]
+    D --> E["Verify"]
 ```
 
 ## Key Commands Covered
 
-| Category        | Commands                      |                           |
-| --------------- | ----------------------------- | ------------------------- |
-| Navigation      | `pwd`, `ls`, `cd`             |                           |
-| Filesystem      | `mkdir`, `touch`, `find`      |                           |
-| File Operations | `cp`, `mv`, `rm`              |                           |
-| File Reading    | `cat`, `less`, `head`, `tail` |                           |
-| Searching       | `find`, `grep`                |                           |
-| Counting        | `wc`                          |                           |
-| Bash            | `                             | `, `&&`, `>`, `>>`, `$()` |
-| Permissions     | `chmod`                       |                           |
-| Ownership       | `chown`                       |                           |
+| Category        | Commands                      |
+| --------------- | ----------------------------- |
+| Navigation      | `pwd`, `ls`, `cd`             |
+| Filesystem      | `mkdir`, `touch`, `find`      |
+| File Operations | `cp`, `mv`, `rm`              |
+| File Reading    | `cat`, `less`, `head`, `tail` |
+| Searching       | `find`, `grep`                |
+| Counting        | `wc`                          |
+| Bash            | `\|`, `&&`, `>`, `>>`, `$()` |
+| Permissions     | `chmod`                       |
+| Ownership       | `chown`                       |
 
 ## Outcome
 

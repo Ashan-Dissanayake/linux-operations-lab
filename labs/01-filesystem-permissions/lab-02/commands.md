@@ -144,12 +144,11 @@ ls -ld directory
 
 Permission structure:
 
-```text
--rwxr-x---
- │  │  │
- │  │  └── Others
- │  └───── Group
- └──────── Owner
+```mermaid
+flowchart TD
+    Perm["-rwxr-x---"] --> Owner["rwx: Owner"]
+    Perm --> Group["r-x: Group"]
+    Perm --> Others["---: Others"]
 ```
 
 Permission characters:
@@ -298,12 +297,10 @@ The `s` indicates the SGID bit.
 
 Purpose:
 
-```text
-Shared directory
-      ↓
-Group = developers
-      ↓
-New files inherit developers group
+```mermaid
+flowchart TD
+    A["Shared directory"] --> B["Group = developers"]
+    B --> C["New files inherit developers group"]
 ```
 
 ---
@@ -523,34 +520,26 @@ sudo rmdir /opt/test-directory
 
 ## Core Security Model
 
-```text
-User
-  ↓
-Group Membership
-  ↓
-Ownership
-  ↓
-Permission Bits
-  ↓
-Access Decision
+```mermaid
+flowchart TD
+    A["User"] --> B["Group Membership"]
+    B --> C["Ownership"]
+    C --> D["Permission Bits"]
+    D --> E["Access Decision"]
 ```
 
 For administrative operations:
 
-```text
-Normal User
-     ↓
-    sudo
-     ↓
-Privileged Operation
+```mermaid
+flowchart TD
+    A["Normal User"] --> B["sudo"]
+    B --> C["Privileged Operation"]
 ```
 
 Security principle:
 
-```text
-Least Privilege
-      ↓
-Minimum required access
-      ↓
-Reduced accidental / unauthorized changes
+```mermaid
+flowchart TD
+    A["Least Privilege"] --> B["Minimum required access"]
+    B --> C["Reduced accidental / unauthorized changes"]
 ```

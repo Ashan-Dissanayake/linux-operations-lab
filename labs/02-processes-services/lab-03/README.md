@@ -71,10 +71,9 @@ PPID → Parent Process ID
 
 Linux processes form parent-child relationships.
 
-```text
-Parent Process
-      │
-      └── Child Process
+```mermaid
+flowchart TD
+    A["Parent Process"] --> B["Child Process"]
 ```
 
 The Bash shell itself is also a process.
@@ -151,15 +150,10 @@ Ctrl + C
 
 ### Key Concept
 
-```text
-Foreground
-    ↓
-Terminal waits for the process
-
-Background
-    ↓
-Process continues running
-while the terminal remains available
+```mermaid
+flowchart TD
+    FG["Foreground"] --> FGDesc["Terminal waits for the process"]
+    BG["Background"] --> BGDesc["Process continues running while the terminal remains available"]
 ```
 
 ---
@@ -213,16 +207,12 @@ kill -9 <PID>
 
 ### Signal Escalation Concept
 
-```text
-SIGTERM
-   ↓
-Allow graceful termination
-   ↓
-Process does not terminate
-   ↓
-Investigate
-   ↓
-SIGKILL if necessary
+```mermaid
+flowchart TD
+    A["SIGTERM"] --> B["Allow graceful termination"]
+    B --> C["Process does not terminate"]
+    C --> D["Investigate"]
+    D --> E["SIGKILL if necessary"]
 ```
 
 ---
@@ -357,20 +347,14 @@ ps -p <PID>
 
 This demonstrated a basic process troubleshooting workflow:
 
-```text
-Problem
-   ↓
-Find Process
-   ↓
-Identify PID
-   ↓
-Inspect Process
-   ↓
-Check State / Priority
-   ↓
-Terminate if Required
-   ↓
-Verify
+```mermaid
+flowchart TD
+    A["Problem"] --> B["Find Process"]
+    B --> C["Identify PID"]
+    C --> D["Inspect Process"]
+    D --> E["Check State / Priority"]
+    E --> F["Terminate if Required"]
+    F --> G["Verify"]
 ```
 
 ---
@@ -423,18 +407,13 @@ This lab established a practical understanding of Linux process management.
 
 The main workflow practiced was:
 
-```text
-Identify
-   ↓
-Inspect
-   ↓
-Monitor
-   ↓
-Control
-   ↓
-Terminate
-   ↓
-Verify
+```mermaid
+flowchart TD
+    A["Identify"] --> B["Inspect"]
+    B --> C["Monitor"]
+    C --> D["Control"]
+    D --> E["Terminate"]
+    E --> F["Verify"]
 ```
 
 The most important commands from this lab were:

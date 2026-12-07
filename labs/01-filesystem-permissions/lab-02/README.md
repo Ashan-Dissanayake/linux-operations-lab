@@ -103,11 +103,11 @@ su - developer
 
 Created an application directory structure:
 
-```text
-/opt/routenetlk/
-├── app/
-├── config/
-└── logs/
+```mermaid
+flowchart TD
+    root["/opt/routenetlk/"] --> app["app/"]
+    root --> config["config/"]
+    root --> logs["logs/"]
 ```
 
 Ownership was configured as:
@@ -250,16 +250,12 @@ access was denied.
 
 This demonstrated the relationship between:
 
-```text
-User
-  ↓
-Group membership
-  ↓
-Directory ownership
-  ↓
-Permission bits
-  ↓
-Access granted / denied
+```mermaid
+flowchart TD
+    A["User"] --> B["Group membership"]
+    B --> C["Directory ownership"]
+    C --> D["Permission bits"]
+    D --> E["Access granted / denied"]
 ```
 
 The temporary test user was removed after the exercise:
@@ -317,28 +313,17 @@ A final access test was performed using the `developer` user.
 
 The final lab demonstrated the following Linux access-control model:
 
-```text
-                    Linux Server
-                         │
-                  /opt/routenetlk
-                         │
-             ┌───────────┴───────────┐
-             │                       │
-         appadmin                developers
-           owner                    group
-             │                       │
-             └───────────┬───────────┘
-                         ↓
-                  Shared Resources
-                         │
-             ┌───────────┼───────────┐
-             ↓           ↓           ↓
-         appadmin     developer    support
-          allowed       allowed    allowed*
-             
-                      tester
-                        ↓
-                      denied
+```mermaid
+flowchart TD
+    Server["Linux Server"] --> Dir["/opt/routenetlk"]
+    Dir --> Owner["appadmin (owner)"]
+    Dir --> Group["developers (group)"]
+    Owner --> Shared["Shared Resources"]
+    Group --> Shared
+    Shared --> U1["appadmin: allowed"]
+    Shared --> U2["developer: allowed"]
+    Shared --> U3["support: allowed*"]
+    Tester["tester"] --> Denied["denied"]
 ```
 
 `support` received access where applicable through group membership configured during the lab.
@@ -384,22 +369,15 @@ Users should have only the access necessary for their responsibilities.
 
 The lab followed a basic access-control troubleshooting workflow:
 
-```text
-Access Problem
-      ↓
-Check User
-      ↓
-Check Group Membership
-      ↓
-Check Ownership
-      ↓
-Check Permissions
-      ↓
-Identify Cause
-      ↓
-Apply Fix
-      ↓
-Verify Access
+```mermaid
+flowchart TD
+    A["Access Problem"] --> B["Check User"]
+    B --> C["Check Group Membership"]
+    C --> D["Check Ownership"]
+    D --> E["Check Permissions"]
+    E --> F["Identify Cause"]
+    F --> G["Apply Fix"]
+    G --> H["Verify Access"]
 ```
 
 ## Outcome
