@@ -1,5 +1,11 @@
 # Linux Operations Lab
 
+![Linux](https://img.shields.io/badge/Linux-Operations-FCC624?style=flat-square&logo=linux&logoColor=black)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04-E95420?style=flat-square&logo=ubuntu&logoColor=white)
+![Bash](https://img.shields.io/badge/Bash-Scripting-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
+![Focus](https://img.shields.io/badge/Focus-Troubleshooting-blue?style=flat-square)
+![Status](https://img.shields.io/badge/Status-In%20Progress-orange?style=flat-square)
+
 A hands-on Linux operations and troubleshooting lab focused on the practical skills required to operate, troubleshoot, and maintain Linux-based application environments.
 
 This repository is built around **incident-based learning** rather than command memorization. The goal is to develop a systematic approach to diagnosing Linux and application-level failures using evidence, hypothesis-driven troubleshooting, remediation, and verification.
