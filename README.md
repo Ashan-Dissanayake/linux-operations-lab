@@ -1,7 +1,7 @@
 # Linux Operations Lab
 
 ![Linux](https://img.shields.io/badge/Linux-Operations-FCC624?style=flat-square&logo=linux&logoColor=black)
-![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04-E95420?style=flat-square&logo=ubuntu&logoColor=white)
+![Rocky Linux](https://img.shields.io/badge/Rocky%20Linux-9-10B981?style=flat-square&logo=rockylinux&logoColor=white)
 ![Bash](https://img.shields.io/badge/Bash-Scripting-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
 ![Focus](https://img.shields.io/badge/Focus-Troubleshooting-blue?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-orange?style=flat-square)
